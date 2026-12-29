@@ -82,6 +82,12 @@ cargo test --release           # unit + end-to-end tests on a synthetic game (se
 
 Needs a current Rust toolchain (tested with cargo 1.99).
 
+**Prebuilt binaries.** `.github/workflows/build.yml` tests and builds Windows (x64, ARM64), Linux (x64,
+ARM64; static, any distribution) and macOS (ARM64) on every pull request and push to `main`; the archives
+are attached to the workflow run. To release, set the version in `Cargo.toml`, run `cargo check` to
+update `Cargo.lock` (the workflow builds with `--locked`), commit both and push the tag `v<version>`: the
+same archives plus `SHA256SUMS` go into a draft release, to be checked and published by hand.
+
 **Output.** A command's result (its report) goes to stdout, progress and diagnostics to stderr. The
 log level is `info` by default; `-v` adds debug output, `-vv` trace, `-q` shows only warnings, `-qq`
 only errors. `FAF_DELTAFORGE_LOG` takes an env_logger filter and overrides the flags, e.g.
